@@ -1,0 +1,47 @@
+@page
+@model AgenciaDeTurismo.Pages.CalculoReservaModel
+@{
+    ViewData["Title"] = "Calcular reserva";
+}
+
+<h1>Calcular valor da reserva</h1>
+
+<div class="row">
+    <div class="col-md-5">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="PacoteId" class="form-label"></label>
+                <select asp-for="PacoteId" asp-items="ViewBag.PacoteId" class="form-select">
+                    <option value="">Selecione...</option>
+                </select>
+                <span asp-validation-for="PacoteId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Dias" class="form-label"></label>
+                <input asp-for="Dias" class="form-control" />
+                <span asp-validation-for="Dias" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Calcular</button>
+        </form>
+    </div>
+
+    @if (Model.Total != null && Model.PacoteSelecionado != null)
+    {
+        <div class="col-md-5">
+            <div class="border rounded p-3 bg-light">
+                <h5>@Model.PacoteSelecionado.Titulo</h5>
+                <p class="mb-1">@Model.Dias dias × @Model.PacoteSelecionado.Preco.ToString("C")</p>
+                <p class="fs-4 fw-bold">@Model.Total?.ToString("C")</p>
+                <a asp-page="/PacoteTuristicoDetails" asp-route-id="@Model.PacoteSelecionado.Id">Ver detalhes do pacote</a>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

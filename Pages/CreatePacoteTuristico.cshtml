@@ -1,0 +1,46 @@
+﻿@page
+@model AgenciaDeTurismo.Pages.CreatePacoteTuristicoModel
+@{
+    ViewData["Title"] = "Novo Pacote Turístico";
+}
+
+<h1>Novo Pacote Turístico</h1>
+
+@if (TempData["Mensagem"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensagem"]</div>
+}
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Pacote.Titulo" class="form-label">Título</label>
+        <input asp-for="Pacote.Titulo" class="form-control" />
+        <span asp-validation-for="Pacote.Titulo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Pacote.DataInicio" class="form-label">Data de início</label>
+        <input asp-for="Pacote.DataInicio" class="form-control" min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")"   />
+        <span asp-validation-for="Pacote.DataInicio" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Pacote.CapacidadeMaxima" class="form-label">Capacidade máxima</label>
+        <input asp-for="Pacote.CapacidadeMaxima" class="form-control" />
+        <span asp-validation-for="Pacote.CapacidadeMaxima" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Pacote.Preco" class="form-label">Preço da diária</label>
+        <input asp-for="Pacote.Preco" class="form-control" />
+        <span asp-validation-for="Pacote.Preco" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

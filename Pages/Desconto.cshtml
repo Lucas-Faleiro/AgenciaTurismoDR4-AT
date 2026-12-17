@@ -1,0 +1,37 @@
+@page
+@model AgenciaDeTurismo.Pages.DescontoModel
+@{
+    ViewData["Title"] = "Desconto";
+}
+
+<h1>Desconto de 10% na diária</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Preco" class="form-label"></label>
+                <input asp-for="Preco" class="form-control" />
+                <span asp-validation-for="Preco" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Calcular</button>
+        </form>
+    </div>
+
+    @if (Model.PrecoComDesconto != null)
+    {
+        <div class="col-md-5">
+            <dl class="row border rounded p-3 bg-light">
+                <dt class="col-6">Preço original</dt>
+                <dd class="col-6 text-end">@Model.Preco?.ToString("C")</dd>
+
+                <dt class="col-6">Desconto (10%)</dt>
+                <dd class="col-6 text-end text-danger">- @Model.ValorDesconto?.ToString("C")</dd>
+
+                <dt class="col-6">Preço final</dt>
+                <dd class="col-6 text-end fw-bold">@Model.PrecoComDesconto?.ToString("C")</dd>
+            </dl>
+        </div>
+    }
+</div>
+

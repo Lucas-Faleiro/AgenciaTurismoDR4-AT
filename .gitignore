@@ -1,0 +1,15 @@
+## Visual Studio / .NET
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+## Banco SQLite local (recriado com Update-Database, que já inclui o seed)
+*.db
+*.db-shm
+*.db-wal
+
+## Arquivos gerados em execução
+logs.txt
+wwwroot/files/

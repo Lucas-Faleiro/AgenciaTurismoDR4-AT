@@ -1,0 +1,51 @@
+@page
+@model AgenciaDeTurismo.Pages.ReservaPages.IndexModel
+
+@{
+    ViewData["Title"] = "Reservas";
+}
+
+<h1>Reservas</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Nova reserva</a>
+</p>
+
+@if (Model.Reserva.Count == 0)
+{
+    <p class="text-muted">Nenhuma reserva cadastrada.</p>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Titular</th>
+                <th>Cliente</th>
+                <th>Pacote</th>
+                <th>Data da viagem</th>
+                <th class="text-end">Diária</th>
+                <th>Data da reserva</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Reserva)
+            {
+                <tr>
+                    <td>@item.NomeTitular</td>
+                    <td>@item.Cliente?.Nome</td>
+                    <td>@item.PacoteTuristico?.Titulo</td>
+                    <td>@item.PacoteTuristico?.DataInicio.ToString("dd/MM/yyyy")</td>
+                    <td class="text-end">@item.PacoteTuristico?.Preco.ToString("C")</td>
+                    <td>@item.DataReserva.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td class="text-nowrap">
+                        <a asp-page="./Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Editar</a>
+                        <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Detalhes</a>
+                        <a asp-page="./Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

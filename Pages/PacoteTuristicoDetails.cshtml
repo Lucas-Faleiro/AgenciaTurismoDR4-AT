@@ -1,0 +1,41 @@
+@page "{id:int}"
+@model AgenciaDeTurismo.Pages.PacoteTuristicoDetailsModel
+@{
+    ViewData["Title"] = Model.Pacote.Titulo;
+}
+
+<h1>@Model.Pacote.Titulo</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Código</dt>
+    <dd class="col-sm-9">@Model.Pacote.Id</dd>
+
+    <dt class="col-sm-3">Data de início</dt>
+    <dd class="col-sm-9">@Model.Pacote.DataInicio.ToString("dd/MM/yyyy")</dd>
+
+    <dt class="col-sm-3">Capacidade máxima</dt>
+    <dd class="col-sm-9">@Model.Pacote.CapacidadeMaxima pessoas</dd>
+
+    <dt class="col-sm-3">Vagas</dt>
+    <dd class="col-sm-9">@Model.VagasOcupadas de @Model.Pacote.CapacidadeMaxima ocupadas</dd>
+
+    <dt class="col-sm-3">Preço da diária</dt>
+    <dd class="col-sm-9">@Model.Pacote.Preco.ToString("C")</dd>
+
+    <dt class="col-sm-3">Destinos</dt>
+    <dd class="col-sm-9">
+        @if (Model.Pacote.CidadesDestino.Count == 0)
+        {
+            <span class="text-muted">Nenhum destino cadastrado.</span>
+        }
+        else
+        {
+            <ul class="mb-0 ps-3">
+                @foreach (var cidade in Model.Pacote.CidadesDestino.OrderBy(c => c.Nome))
+                {
+                    <li>@cidade.Nome – @cidade.PaisDestino?.Nome</li>
+                }
+            </ul>
+        }
+    </dd>
+</dl>

@@ -1,0 +1,35 @@
+@page
+@model AgenciaDeTurismo.Pages.ReservaPages.DeleteModel
+
+@{
+    ViewData["Title"] = "Excluir reserva";
+}
+
+<h1>Excluir reserva</h1>
+
+<div class="alert alert-warning">Tem certeza que deseja excluir esta reserva?</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Titular</dt>
+    <dd class="col-sm-9">@Model.Reserva.NomeTitular</dd>
+
+    <dt class="col-sm-3">Cliente</dt>
+    <dd class="col-sm-9">@Model.Reserva.Cliente?.Nome</dd>
+
+    <dt class="col-sm-3">Pacote</dt>
+    <dd class="col-sm-9">@Model.Reserva.PacoteTuristico?.Titulo</dd>
+
+    <dt class="col-sm-3">Data da viagem</dt>
+    <dd class="col-sm-9">@Model.Reserva.PacoteTuristico?.DataInicio.ToString("dd/MM/yyyy")</dd>
+
+    <dt class="col-sm-3">Diária</dt>
+    <dd class="col-sm-9">@Model.Reserva.PacoteTuristico?.Preco.ToString("C")</dd>
+
+    <dt class="col-sm-3">Data da reserva</dt>
+    <dd class="col-sm-9">@Model.Reserva.DataReserva.ToString("dd/MM/yyyy HH:mm")</dd>
+</dl>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a asp-page="./Index" class="btn btn-link">Voltar para a lista</a>
+</form>
